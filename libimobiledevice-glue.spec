@@ -9,14 +9,15 @@ Version:	1.3.3
 Release:	1
 License:	LGPL v2+
 Group:		Libraries
-#Source0Download: https://www.libimobiledevice.org/
+# download links also on <https://libimobiledevice.org/>, but recently not up to date
+#Source0Download: https://github.com/libimobiledevice/libimobiledevice-glue/releases
 Source0:	https://github.com/libimobiledevice/libimobiledevice-glue/releases/download/%{version}/%{name}-%{version}.tar.bz2
 # Source0-md5:	e68fe786836b76c45c138e66a8b64af4
 URL:		https://libimobiledevice.org/
 BuildRequires:	libplist-devel >= 2.3.0
 BuildRequires:	pkgconfig
 BuildRequires:	rpm-pythonprov
-Requires:	libplist >= 2.3.0
+Requires:	libplist%{?_isa} >= 2.3.0
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -31,8 +32,8 @@ wokół projektu libimobiledevice.
 Summary:	Header files for libimobiledevice-glue library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki libimobiledevice-glue
 Group:		Development/Libraries
-Requires:	%{name} = %{version}-%{release}
-Requires:	libplist-devel >= 2.3.0
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	libplist-devel%{?_isa} >= 2.3.0
 
 %description devel
 Header files for libimobiledevice-glue library.
@@ -44,7 +45,7 @@ Pliki nagłówkowe biblioteki libimobiledevice-glue.
 Summary:	Static libimobiledevice-glue library
 Summary(pl.UTF-8):	Statyczna biblioteka libimobiledevice-glue
 Group:		Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 
 %description static
 Static libimobiledevice-glue library.
